@@ -1,0 +1,144 @@
+
+body {
+    /* Mặc định là Light Mode */
+    background: linear-gradient(135deg, #fdfbf7 0%, #eefeef 100%);
+    background-attachment: fixed; /* Giữ nền cố định khi cuộn */
+    background-size: cover;
+    transition: background 0.5s ease, color 0.3s ease;
+}
+
+/* Khi thẻ html có class 'dark' (Dark Mode được bật) */
+html.dark body {
+    /* Chuyển sang màu tối Slate/Cyberpunk */
+    background: radial-gradient(circle at top left, #1e293b, #020617); 
+}
+
+/* Giữ nguyên các hiệu ứng Glass cũ */
+.glass {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.dark .glass {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+.dark .neon-hover:hover {
+    box-shadow: 0 0 15px var(--neon-glow), inset 0 0 10px rgba(255, 23, 68, 0.1);
+    border-color: #FF1744;
+}
+
+    /* Animation cho nội dung bên trong slide */
+.slide-content {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease-out;
+}
+
+/* Khi slide đang active thì hiện nội dung */
+.slide.active .slide-content {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Màu Dot Active */
+.active-dot {
+    background-color: white !important;
+    transform: scale(1.2);
+}
+/* Animation nhịp tim khi bấm like */
+@keyframes heart-pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+    100% { transform: scale(1); }
+}
+.animate-pop {
+    animation: heart-pop 0.3s ease-in-out;
+}
+
+
+
+
+
+
+/* 1. Style mặc định cho link (trạng thái bình thường) */
+.nav-item {
+    font-size: 16px;
+    font-weight: 500; /* font-medium */
+    color: #78716c;   /* text-stone-500 */
+    transition: color 0.2s;
+    position: relative;
+}
+
+/* 2. Hiệu ứng khi di chuột (Hover) */
+.nav-item:hover {
+    color: #8D6E63; /* text-brown-primary */
+}
+
+/* 3. Trạng thái ACTIVE (Đang ở trang đó) */
+.nav-item.active {
+    color: #8D6E63; /* text-brown-primary */
+    font-weight: 700; /* font-bold */
+}
+
+/* --- HỖ TRỢ DARK MODE (Nếu web bạn có) --- */
+.dark .nav-item {
+    color: #94a3b8; /* text-slate-400 */
+}
+
+.dark .nav-item:hover {
+    color: #FF1744; /* text-neon-red */
+}
+
+.dark .nav-item.active {
+    color: #FF1744; /* text-neon-red */
+}
+
+
+
+
+
+
+/* --- BUTTON GIỎ HÀNG --- */
+.cart-btn {
+    position: relative;
+    padding: 0.5rem;      /* p-2 */
+    margin-right: 0.5rem; /* mr-2 */
+    transition: all 0.3s ease;
+    cursor: pointer;
+    
+    /* 1. MÀU MẶC ĐỊNH (Light Mode) */
+    /* Màu này sẽ truyền xuống cho Icon và Text nhờ text-inherit ở HTML */
+    color: #57534e;       /* text-stone-600 */
+}
+
+/* 2. HIỆU ỨNG HOVER (Light Mode) */
+.cart-btn:hover {
+    color: #8D6E63;       /* text-brown-primary */
+    transform: translateY(-2px); /* Thêm hiệu ứng bay lên nhẹ cho đẹp */
+}
+
+/* 3. TRẠNG THÁI ACTIVE (Khi đang ở trang giỏ hàng - Light Mode) */
+.cart-btn.active {
+    color: #8D6E63;       /* text-brown-primary */
+    font-weight: 800;     /* Làm đậm hơn chút để dễ nhận biết */
+}
+
+/* --- DARK MODE --- */
+.dark .cart-btn {
+    color: #cbd5e1;       /* text-slate-300 */
+}
+
+.dark .cart-btn:hover {
+    color: #FF1744;       /* text-neon-red */
+}
+
+.dark .cart-btn.active {
+    color: #FF1744;       /* text-neon-red */
+}
+
+
